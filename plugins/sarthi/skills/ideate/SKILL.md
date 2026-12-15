@@ -20,7 +20,7 @@ Keep steps 1 to 6 in one unbroken context window.
 
 1. **Listen.** The user describes the idea in their own words. Hold questions until they say they are done, then restate the idea in three lines. Done when the user confirms the restatement.
 
-2. **Size.** If the idea is too foggy or too large to hold in one session (greenfield, many unknown decisions), stop and switch to `/wayfinder`. Otherwise continue.
+2. **Size.** If the idea is too large for one milestone, cut it to the smallest slice a user would notice, and park the rest in `docs/ideation/decision-log.md`. Plan only that slice.
 
 3. **Grill.** Run `grill-with-docs`, at most 15 questions. The divergence guard in `workflow.md` applies. Done when every open question has a decision, and new terms and hard-to-reverse calls are in `GLOSSARY.md` or an ADR.
 
@@ -36,4 +36,4 @@ Keep steps 1 to 6 in one unbroken context window.
 
 7. **Stories.** Follow `to-tickets` against the spec. Each story belongs to the spec and its epic, with its blocking edges, and starts with status `Todo` (on a GitHub board, its Status field). Done when every approved story is published with its epic and blocking edges.
 
-8. **Record.** Append a dated entry to `docs/ideation/decision-log.md` for each decision the grill settled that no ADR holds. It ships with the first story's PR, so the decision and the code that follows it land together. Then `/clear`.
+8. **Record.** Append a dated entry to `docs/ideation/decision-log.md` for each decision the grill settled that no ADR holds. It ships with the first story's PR, so the decision and the code that follows it land together. Then hand over in two plain lines: the stories are on the board, and the next step is "Type `/clear`, then `/sarthi:feature <first story>`."

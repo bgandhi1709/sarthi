@@ -6,7 +6,7 @@
 
 ### Working cycle
 
-Grill, plan, implement, verify, security, review, PR, doc sync, retro, with a routing table of skills and token rules. If a request departs from a recorded decision, stop and grill first (the divergence guard). See `docs/agents/workflow.md`.
+One story per fresh session, started with `/sarthi:feature <issue>`: grill, plan, implement, verify, security, review, pull request, doc sync, retro, with a routing table of skills and token rules. `/sarthi:help` says what to type next. If a request departs from a recorded decision, stop and grill first (the divergence guard). See `docs/agents/workflow.md`.
 
 ### Issue tracker
 

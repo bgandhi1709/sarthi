@@ -1,6 +1,6 @@
 # Working cycle
 
-One issue, one pass through these steps. The human holds the decisions; the agent does the legwork and stops at every gate. Work inline: no subagents unless the human asks for one by name. `/code-review` (step 6b) is the one skill that runs subagents, by design.
+One story, one fresh session, one pass through these steps, started with `/sarthi:feature <issue>`. The human holds the decisions; the agent does the legwork and stops at every gate. Work inline: no subagents unless the human asks for one by name. `/code-review` (step 6b) is the one skill that runs subagents, by design.
 
 | # | Step | How | Output |
 |---|---|---|---|
@@ -9,14 +9,14 @@ One issue, one pass through these steps. The human holds the decisions; the agen
 | 2 | Tech pass | List the areas the issue touches and load only the matching skills from the routing table below. | Skills loaded |
 | 3 | Plan | Read `docs/architecture/recipes.md` and `docs/architecture/code-glossary.md` (the `code-map` skill). Plan in chat: the recipe(s) the change follows, each new type with its glossary suffix, layer and reference type, behaviours to test, files touched, risks. A type with no glossary suffix, or a step against a recipe, is a divergence: ask first. The human approves in one word. | Approved plan |
 | 4 | Implement | Re-read the recipe before its first edit and follow its steps in order. `/implement`, driving `/tdd` one red-green slice at a time. Build and run single tests as you go, the full suite once at the end: `{{TEST_COMMAND}}`. Leave the changes uncommitted until step 7. | Changes in the working tree |
-| 5 | Verify | Run the change for real, not only its tests: `{{VERIFY_HOW}}`. Start from a clean slate (nothing left running from an earlier attempt). Write down every scenario you ran and what you saw. | Scenario list |
+| 5 | Verify | Run the change for real, not only its tests: `{{VERIFY_HOW}}`. Start from a clean slate (nothing left running from an earlier attempt). Write down every scenario you ran and what you saw. When a check fails, repair, never regenerate: capture the output, make the smallest fix, rerun that check, then everything; at most two repair cycles, then show the human the failure and what you tried. Never weaken a check to pass it. | Scenario list |
 | 6 | Security | `/security-review` on the branch diff, before the PR. Check the security rules in `CODING_STANDARDS.md`; for anything touching sign-in, keys or another user's data, walk the abuse cases and give each a test or a recorded accepted cost. | Findings fixed or recorded |
 | 6b | Code review | `/code-review {{MAIN_BRANCH}}` on the whole branch: Standards, Spec and Performance reviewers in parallel. Fix every hard violation and every unrecorded spec deviation in the same branch. A rule the code has outgrown is amended with a decision-log entry, never worked around. List the judgement calls you left, and why, in the PR. | Findings fixed or recorded |
 | 7 | PR | Show the human the list of files and the commit message; commit only after an explicit yes (a question is not a yes). Then push the story branch and open the PR yourself: `git push -u origin HEAD`, then `/pr` with the scenarios and the acceptance criteria, linked to the issue (`Closes #N`). Edit a PR description only after the commit it describes is pushed. The human merges; never merge, and never push to `{{MAIN_BRANCH}}`. | PR open, checks green |
 | 8 | Doc sync | `README.md` status, `docs/ideation/decision-log.md`, ADRs, `GLOSSARY.md`, `docs/architecture/`, and any README or skill the change touches. | Docs match the code |
 | 9 | Review | The human reviews on GitHub. Fix on the same branch, push, reply, resolve the threads. The human merges when the checks are green; never merge on red. | Merged by the human |
-| 10 | Retro | Ask the human to run `/retro` in the same session, before `/clear`. Mechanical misses become checks (a hook, a linter rule, a CI step); judgement calls go to `CODING_STANDARDS.md`. | Environment fixes |
-| 11 | Clean up | Leave the machine as you found it: stop what you started, by process id, and delete scratch files. | Nothing running |
+| 10 | Retro | After the human merges, run `retro` in the same session, before `/clear`. Mechanical misses become checks (a hook, a linter rule, a CI step); judgement calls go to `CODING_STANDARDS.md`. | Environment fixes |
+| 11 | Clean up | Leave the machine as you found it: stop what you started, by process id, and delete scratch files. Then tell the human the next thing to type: `/clear`, then `/sarthi:feature <next story>`. | Nothing running |
 
 Skip `/to-spec` and `/to-tickets` at this scope. Use them only when the work spans several sessions.
 

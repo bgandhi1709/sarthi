@@ -29,7 +29,3 @@ Write the file as above.
 ## When a skill says "fetch the relevant ticket"
 
 Read the file.
-
-## Wayfinding operations
-
-The **map** is `.scratch/<epic-slug>/map.md` with the Notes, Decisions-so-far and Fog sections; **child tickets** are the epic's issue files; **blocking** is the `blocked-by` list; the **frontier** is the open issues whose blockers are all done, first by number; **claim** by setting `status: in-progress`.

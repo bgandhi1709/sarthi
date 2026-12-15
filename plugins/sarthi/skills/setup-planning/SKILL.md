@@ -1,6 +1,6 @@
 ---
 name: setup-planning
-description: "Set up where a repo's planning lives for the Sarthi cycle: GitHub Projects (a board with milestones as epics, no labels), GitHub Issues only, or local Markdown files in the repo. Writes the issue-tracker doc that the ideate, to-spec, to-tickets and wayfinder skills read, so none of them depends on a particular board."
+description: "Set up where a repo's planning lives for the Sarthi cycle: GitHub Projects (a board with milestones as epics, no labels), GitHub Issues only, or local Markdown files in the repo. Writes the issue-tracker doc that the ideate, to-spec, to-tickets and feature skills read, so none of them depends on a particular board."
 disable-model-invocation: true
 ---
 

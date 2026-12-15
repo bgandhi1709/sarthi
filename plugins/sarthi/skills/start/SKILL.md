@@ -21,20 +21,20 @@ Every question follows `grilling` (`../grilling/SKILL.md`): one question per mes
 ```mermaid
 flowchart TD
     Q{Existing repo or new?} -->|New| R["Grill the requirement<br/>at most 10 questions, deadline included"]
-    R --> P["Repo and project management<br/>git, GitHub repo, board"]
-    P --> A["Settle the architecture<br/>recommended, explained as use cases, approved"]
-    A --> D["Record the decisions<br/>ADRs and the decision log"]
-    D --> MS["MVP milestone and its stories<br/>each story delivers working code;<br/>story 1 is the walking skeleton"]
-    MS --> B["Build story 1 through the cycle"]
-    B --> AZ["Azure, optional"]
-    Q -->|Existing| O["onboarding, checks, validate, commit"]
-    O --> PL["setup-planning, then ideate"]
+    R --> P["Repo, gate and board"]
+    P --> A["Settle the architecture<br/>explained as use cases, approved"]
+    A --> D["Decisions as ADRs,<br/>working docs"]
+    D --> MS["MVP milestone and its stories<br/>story 1 is the walking skeleton"]
+    MS --> PR["Setup pull request<br/>the human merges"]
+    PR --> F["New session:<br/>/sarthi:feature, one story at a time"]
+    Q -->|Existing| O["onboarding, checks, validate,<br/>pull request"]
+    O --> PL["setup-planning, then /sarthi:ideate"]
 ```
 
 ## Steps
 
 1. **Explain and ask.** In a few lines: Sarthi is a working cycle for building software with an AI agent, where the human holds every decision (plan, commit, push, merge) and the agent does the legwork inside gates and checks. Then ask two questions, one at a time:
-   - "How much experience do you have building software? For example: just graduated, a few years, or many years." The answer sets the tone of everything after it: for someone new, use simple English, explain any technical word in a few plain words, decide every technical question yourself, and keep messages very short; for someone experienced, be brief and name the technical choices. Record it as the `{{WORKING_WITH}}` line of `CLAUDE.md` when the docs are written, so every later session keeps the same tone.
+   - "How much experience do you have building software: just graduated or up to about three years, three to eight years, or more?" This sets the level (junior, mid or senior) and the tone of everything after it, as `set-level` describes (`../set-level/SKILL.md`): for a junior, simple English, every technical question decided for them, very short messages; for a senior, terse, with technical choices named. Record it in `CLAUDE.md` when the docs are written, in `set-level`'s words, so every later session keeps it; `/sarthi:set-level` changes it at any time.
    - "Are we bringing an existing repo onto the cycle, or starting a new project?"
 
 ### A new project
@@ -51,7 +51,7 @@ flowchart TD
 
    Keep this grill on the business: no stack, framework or hosting words until step 4. If an answer rests on a technical misunderstanding, correct it in one accurate, kind sentence; never agree just to be agreeable.
 
-   Until step 7, write no product files: no glossary, no diagrams in files, no code. Decisions go into ADRs and the work goes into issues.
+   Write no code in this session. Decisions go into ADRs and the docs, the work goes into issues, and the code is built story by story through `/sarthi:feature`.
 
 3. **Repo and project management.**
    - **Name the product.** Suggest a short name from the requirement (not the folder's name) and ask once. It names the repo, the solution and the code's namespaces.
@@ -71,29 +71,28 @@ flowchart TD
 
    Sarthi owns the technical judgment: layers, data isolation, Docker, CI and deploy, cost. Ask the human only what they can answer (a stack they know, the budget); decide the rest, explain each choice in one plain sentence, and explain the whole as use cases in simple English (above). Choose each part from the requirement first and cost second: data with totals, money and relations (stock, sales, orders) goes to a relational database: with .NET, always SQL Server (Docker locally, Azure SQL Database on its free offer), without asking; the app always runs as containers on Azure Container Apps (scale to zero, within the free grant), deployed by GitHub Actions, without asking about hosting or DevOps; a document store only when the data really is documents. Offer only options that fit the requirement; an option that fits the price but not the data only confuses the human. Done when the human approves it.
 
-5. **Record the decisions.** Write what steps 2 and 4 settled:
+5. **Record the decisions and write the working docs.** Copy templates with `cp` and fill only their `{{...}}` placeholders.
    - `docs/adr/0001-adopt-the-sarthi-working-cycle.md` from `../../templates/docs/adr/adopt-the-sarthi-working-cycle.md`;
-   - one ADR for each hard-to-reverse decision (who signs in, how data is kept apart, the stack, where it runs), each with its context, the decision and the options rejected;
-   - every other decision as a numbered, dated entry in `docs/ideation/decision-log.md`, with the parked ideas listed at the end.
+   - one ADR for each hard-to-reverse decision (who signs in, how data is kept apart, the stack, where it runs, the security baseline), each with its context, the decision and the options rejected;
+   - every other decision as a numbered, dated entry in `docs/ideation/decision-log.md`, with the parked ideas listed at the end;
+   - the working docs, in design mode (no code to discover yet): apply the code defaults and fill the working rules without asking (`onboarding` steps 5 and 6, `../onboarding/SKILL.md`), then write `CLAUDE.md` (with the experience level from step 1), `CODING_STANDARDS.md`, `docs/agents/workflow.md`, `GLOSSARY.md` and the code map as `onboarding` steps 8 and 9 do.
 
-   Show the list of files and ask for an explicit yes (a question is not a yes). Then commit on the setup branch, push it, and open a pull request with `pr` (`../pr/SKILL.md`). The human merges it. Done when the pull request is open.
+   Done when every file is written and no `{{` placeholder is left.
 
-6. **The MVP milestone and its stories.** Plan only what is next; planning every milestone up front is waterfall. Create one milestone, the MVP, with the deadline as its due date. Run `ideate` (`../ideate/SKILL.md`) on it, skipping its grill for anything already settled: the spec carries the domain terms and one diagram; the stories each deliver working code a user can see, in build order with blocking edges, each opening with its business value. **Story 1 is the walking skeleton**: the app runs locally and in CI and shows one real thing end to end. Put every story on the board in order, story 1 first. Later ideas stay parked in the decision log until the MVP ships. Done when the board shows the stories and the human has approved them.
+6. **The MVP milestone and its stories.** Plan only what is next; planning every milestone up front is waterfall. Create one milestone, the MVP, with the deadline as its due date. Run `ideate` (`../ideate/SKILL.md`) on it, skipping its grill for anything already settled: the spec carries the domain terms and one diagram; the stories each deliver working code a user can see, in build order with blocking edges, each opening with its business value. **Story 1 is the walking skeleton**: the app runs locally and in CI, shows one real thing end to end, and carries the stack pack's checks; if the human wants Azure, its **For you:** list holds the subscription steps. Put every story on the board in order, story 1 first. Later ideas stay parked in the decision log until the MVP ships. Done when the board shows the stories and the human has approved them.
 
-7. **Build story 1 through the cycle.** Once the human has merged the setup pull request, follow `docs/agents/workflow.md` from step 0 (a story branch from `main`), using `../../templates/docs/agents/workflow.md` until the repo has its own. As part of story 1: apply the code defaults and fill the working rules without asking (`onboarding` steps 5 and 6), write the repo's docs as `onboarding` steps 8 and 9 do (CLAUDE.md, workflow, coding standards, the glossary from the spec's terms, the code map), install the stack pack's checks if one fits, and build the skeleton (from `sarthi-dotnet:new-from-template` for the template, otherwise from the approved architecture).
-   - **Repair, never regenerate.** When validation fails: capture the output, find the failing part, make the smallest fix, rerun that check, then the whole validation. At most two repair cycles; then stop, show the human the failure and what you tried, and let them decide. Never weaken a check to pass it.
-   - **Commit** only after an explicit yes, push the story branch and open the pull request; the human merges. When CI exists, add its check to the `main` ruleset as a required status check, so a red build cannot merge.
+7. **The setup pull request.** Show the list of files and ask for an explicit yes (a question is not a yes). Then commit on the setup branch, push it, and open a pull request with `pr` (`../pr/SKILL.md`). The human merges it. Done when the pull request is open.
 
-8. **Azure (optional).** Ask whether to deploy to Azure now. After a yes, call the Skill tool with `sarthi-dotnet:bootstrap-azure` (if it is not released yet, say so and leave Azure for later). "Not now" is fine.
-
-9. **Hand over.** In three or four plain lines: what exists now (the plan, the docs, the board), what makes the app live (the skeleton story and, if chosen, Azure), and the exact next thing to type. The cycle continues one story at a time through `docs/agents/workflow.md`.
+8. **Hand over.** Building happens one story per fresh session, never in this one. In three or four plain lines: what exists now (the plan, the docs, the board), that the app goes live through the stories starting with story 1, and the exact next steps: "Merge pull request #N. Then type `/clear` and `/sarthi:feature <story 1>`."
 
 ### An existing repo
 
 2. **Onboard.** Follow `onboarding` in full (`../onboarding/SKILL.md`): it inspects, assesses, discovers the actual architecture, has the human approve a target, and writes the docs.
 
-3. **Checks and validation.** Make sure `scripts/pre-commit.sh` and its steps are wired to a hook and `.claude/settings.json` enables the plugin. If the stack has a pack, ask the human to install it and run its `install-dotnet-checks` or `install-app-checks`. Validate as in new-project step 8, with the same repair rule, and commit only after the human approves.
+3. **Checks and validation.** Work on a branch (`docs/adopt-sarthi`), never on `main`. Make sure `scripts/pre-commit.sh` and its steps are wired to a hook and `.claude/settings.json` enables the plugin. If the stack has a pack, ask the human to install it and run its `install-dotnet-checks` or `install-app-checks`. Run everything a commit and CI would run. **Repair, never regenerate**: when a check fails, capture the output, make the smallest fix, rerun that check, then everything; at most two repair cycles, then show the human the failure and what you tried. Never weaken a check to pass it.
 
-4. **Plan.** Run `setup-planning`, then put the deviations the human chose to fix in the tracker as issues.
+4. **Plan.** Run `setup-planning`, then put the deviations the human chose to fix on the board as stories, each delivering a change that works.
 
-5. **Hand over.** Summarise, and invite the first idea: `/sarthi:ideate`.
+5. **The pull request.** Show the list of files and ask for an explicit yes, then commit, push the branch and open a pull request with `pr`. The human merges.
+
+6. **Hand over.** In three plain lines: what is set up, and the exact next step: "Merge pull request #N. Then type `/clear` and `/sarthi:ideate` for your next idea, or `/sarthi:feature <number>` for a story already on the board."
