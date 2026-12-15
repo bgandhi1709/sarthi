@@ -36,46 +36,30 @@ Then run the one front door:
 /sarthi:start
 ```
 
-It asks whether you are bringing an existing repo or starting a new one, and walks you through the rest:
+It asks whether you are bringing an existing repo or starting a new one. A new project starts from its requirement and its plan, never from code: what the first release must do, the domain, the milestones, the repo and the tracker, and only then the architecture and the first story.
 
 ```mermaid
 flowchart TD
     S["/sarthi:start<br/>explain Sarthi, ask the goal"] --> Q{Existing repo<br/>or new?}
 
-    Q -->|Existing| E1["Inspect code, stack,<br/>tests, CI, tech debt"]
-    E1 --> E2["Assess gaps, risks,<br/>AI readiness"]
-    E2 --> AR
+    Q -->|New| R["Grill the requirement<br/>at most 10 questions: the smallest first release"]
+    R --> M["Domain model<br/>glossary and one diagram"]
+    M --> MS["Milestones<br/>MVP first"]
+    MS --> P["Repo and planning<br/>git, optional GitHub,<br/>GitHub Projects, Issues or local files"]
+    P --> A{"Architecture<br/>Sarthi template, my reference project,<br/>or questions"}
+    A --> AP{Human approves?}
+    AP -->|Refine| A
+    AP -->|Approve| D["Docs, ADRs, stack-pack checks"]
+    D --> I["Plan the MVP milestone<br/>spec and stories;<br/>story 1 is the walking skeleton"]
+    I --> B["Build story 1 through the cycle<br/>plan, test-first, validate,<br/>targeted repair, human-approved commit"]
+    B --> AZ{"Deploy to Azure now?<br/>optional"}
+    AZ --> NX["Next story, one at a time"]
 
-    Q -->|New| N{How to shape it?}
-    N -->|Sarthi template| T["Proven sample"]
-    N -->|My reference project| R["Explore its philosophy"]
-    N -->|Ask me questions| G["Guided ideation"]
-    T & R & G --> AR
-
-    AR["Architecture stage<br/>New: design the intended architecture<br/>Existing: discover the actual one,<br/>list deviations, propose a target"]
-    AR --> AP{Human approves?}
-    AP -->|Refine| AR
-    AP -->|Approve, new| SK["Generate skeleton<br/>once only"]
-    AP -->|Approve, existing| DOC["Generate context, docs, conventions<br/>deviations become candidate issues"]
-    SK & DOC --> W["Configure workflow<br/>cycle, hooks, stack-pack checks"]
-
-    W --> V["Validate<br/>build, tests, lint,<br/>architecture checks, local stack"]
-    V --> VP{Passes?}
-    VP -->|No| RP["Diagnose and repair the failing part<br/>rerun that check, then the full suite<br/>at most two cycles"]
-    RP --> V
-    RP -->|Exhausted| H["Human decides"]
-    VP -->|Yes| C["Human approves the commit"]
-
-    C --> NP{New project?}
-    NP -->|Existing| PL
-    NP -->|New| GH{Publish to a Git host?}
-    GH -->|Yes| PUB["Create the repo and push<br/>optional branch protection"]
-    GH -->|Not now| AZ
-    PUB --> AZ{Deploy to Azure now?}
-    AZ -->|Yes| BA["Bootstrap Azure<br/>cost shown, each create confirmed<br/>CI deploy wired only if on GitHub"]
-    AZ -->|Not now| PL
-    BA --> PL{"Planning: GitHub Projects,<br/>GitHub Issues, or local files"}
-    PL --> I["/sarthi:ideate<br/>first idea"]
+    Q -->|Existing| E1["Inspect, assess,<br/>discover the actual architecture"]
+    E1 --> E2{Human approves<br/>the target?}
+    E2 -->|Refine| E1
+    E2 -->|Approve| E3["Docs, checks, validate,<br/>human-approved commit"]
+    E3 --> E4["Planning, then /sarthi:ideate"]
 ```
 
 Each step is also a skill you can run on its own: `onboarding`, `setup-planning`, `ideate`, and the packs' `install-dotnet-checks` and `install-app-checks`. Onboarding writes `.claude/settings.json`, so everyone who opens the repo afterwards is offered the plugin without installing it by hand.
