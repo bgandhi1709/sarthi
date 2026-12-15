@@ -10,7 +10,7 @@ Sarthi was extracted from a production app built by one engineer with Claude Cod
 
 - **A working cycle.** Ticket, grill, plan, implement (test-first), verify for real, security review, three-axis code review (standards, spec, performance), PR, doc sync, retro.
 - **A divergence guard.** When a request departs from a recorded decision, the agent stops and asks before writing code.
-- **Your own docs, from your own code.** `/sarthi:onboarding` reads your repo, and optionally a reference project whose style you admire, then grills you one question at a time and writes your `CLAUDE.md`, coding standards, glossary, code map, recipes and first ADR.
+- **Your own docs, from your own code.** `/sarthi:onboarding` reads your repo, and optionally a reference project whose style you admire, then grills you one question at a time and writes your `CLAUDE.md`, coding standards, glossary, code map, recipes and first ADR, and turns the plugin on for your whole team.
 - **A board.** `/sarthi:setup-board` creates the triage labels and a GitHub Project; `/sarthi:ideate` turns an idea into a milestone, a diagram, a spec and small stories on it.
 - **Guardrails.** Hooks stop the agent from pushing, hard-resetting or force-cleaning on its own; those stay with you.
 
@@ -31,7 +31,7 @@ Then:
 /sarthi:ideate
 ```
 
-Starting a new repo instead? Use the [sarthi-starter](https://github.com/bgandhi1709/sarthi-starter) template: it turns the plugin on for everyone who opens the repo.
+New repo or existing one, the path is the same: onboarding writes `.claude/settings.json`, so everyone who opens the repo afterwards is offered the plugin without installing it by hand.
 
 Requires Claude Code, `git`, the GitHub CLI (`gh`) and Python 3 (for the hooks).
 
@@ -39,7 +39,7 @@ Requires Claude Code, `git`, the GitHub CLI (`gh`) and Python 3 (for the hooks).
 
 | Skill | Use it to |
 |---|---|
-| `onboarding` | Move an existing repo onto the cycle |
+| `onboarding` | Move a repo, new or existing, onto the cycle |
 | `setup-board` | Create labels and a GitHub Project |
 | `ideate` | Turn an idea into a milestone, a diagram, a spec and stories |
 | `grilling`, `grill-with-docs` | Be interviewed until a plan has no open questions |

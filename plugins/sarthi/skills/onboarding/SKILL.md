@@ -44,6 +44,7 @@ Grill one question at a time, each with your recommended answer, never a numbere
 
 6. **Write the docs.** Copy each template into the repo, fill it, and delete sections with nothing to say:
    - `CLAUDE.md`: navigation pointers only. Merge into an existing one; keep it short.
+   - `.claude/settings.json`: the Sarthi marketplace under `extraKnownMarketplaces` and `sarthi@sarthi` under `enabledPlugins`, so every teammate who opens the repo is offered the plugin. Merge into an existing file key by key; never drop a setting that is already there.
    - `docs/agents/workflow.md`: the cycle with this repo's test command, verify method and main branch. Fill the routing table with the skills this repo needs (see step 7).
    - `CODING_STANDARDS.md`: the layout table, dependency rules and model rules as found in the code, plus the reference project's principles the human kept, plus one section per language. Write only rules the code already mostly follows; list rules it breaks today as findings in step 8, not as standards.
    - `GLOSSARY.md`: the domain words, each with a one-line meaning and the synonyms to avoid. Follow the `domain-modeling` skill's format.
