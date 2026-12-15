@@ -18,9 +18,9 @@
       "description": "The .NET pack: architecture tests for the layered reference architecture, a .NET pre-commit step, and minimal-API, resilience and modern C# skills."
     },
     {
-      "name": "sarthi-react",
-      "source": "./plugins/sarthi-react",
-      "description": "The React and Expo pack: app and Storybook standards, an ESLint config for module boundaries, and tests that hold stories and styling in place."
+      "name": "sarthi-typescript",
+      "source": "./plugins/sarthi-typescript",
+      "description": "The TypeScript frontend pack: app standards for React with Vite (the default), Vue and Expo, Storybook standards, ESLint configs for module boundaries, and tests that hold stories in place."
     }
   ]
 }

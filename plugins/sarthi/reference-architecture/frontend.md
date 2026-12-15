@@ -1,29 +1,35 @@
 # Frontend
 
-An Expo app (React Native, TypeScript, expo-router), Android first, written by an agent and reviewed by a human who may be new to mobile. So the code is boring, small and explained: when a rule and a clever idea disagree, the rule wins.
+A TypeScript app, written by an agent and reviewed by a human who may be new to the framework. So the code is boring, small and explained: when a rule and a clever idea disagree, the rule wins.
+
+| Variant | When | Stack |
+|---|---|---|
+| **React + Vite** (the default) | A web app | React, Vite, React Router, Vitest and Testing Library |
+| **Vue** | The team knows Vue | Vue 3 with `<script setup lang="ts">`, Vite, Vue Router, Vitest |
+| **Expo** | A phone app | React Native, expo-router, NativeWind, Jest; Android first |
+
+The rules below hold in every variant; the variant sections add what differs.
 
 ## Structure
 
 ```text
-app/                      routes only (expo-router): render a screen, nothing else
 src/
-  <feature>/              one folder per feature: auth, home, settings ...
+  <feature>/              one folder per feature: auth, sales, stock ...
     index.ts              the feature's public surface; other features import only this
-    XScreen.tsx           container: calls the hooks
-    XView.tsx             view: takes everything it shows as props (has the stories)
-    useX.ts               logic as a hook; pure functions beside it
+    XPage                 container: calls the hooks or composables (XScreen in Expo)
+    XView                 view: takes everything it shows as props (has the stories)
+    useX.ts               logic as a hook or composable; pure functions beside it
   shared/
     api/                  the one HTTP client, response schemas, path builders
-    storage/              the one module that touches device storage
-    session/              the one module that touches the sign-in SDK
+    storage/              the one module that touches browser or device storage
+    session/              the one module that touches sign-in
     i18n/                 every word the user sees
     ui/                   shared parts: buttons, fields, headings, rows
-    config.ts             reads EXPO_PUBLIC_* and refuses to start when one is missing
-global.css                design tokens and composite classes
+    config.ts             reads the build-time settings and refuses to start when one is missing
 ```
 
-- One component per file, under about 100 lines. When it grows, a hook takes the logic and the component keeps the layout.
-- Logic is a plain function that takes values and returns values, testable without React.
+- One component per file, under about 100 lines. When it grows, a hook or composable takes the logic and the component keeps the layout.
+- Logic is a plain function that takes values and returns values, testable without the framework.
 - No file called `utils`, `helpers` or `common`.
 
 ## Clean code
@@ -33,62 +39,77 @@ global.css                design tokens and composite classes
 - A constant is `SCREAMING_CASE` with its unit in the name (`RETRY_AFTER_MS`), declared in the one file that uses it.
 - Failure is a thrown, typed error. The API client throws `ApiError` with the server's problem code; one place turns codes into messages.
 - No comments, no `console.log`, no dead code in a file you touch.
-- No hard-coded text: every word lives in `src/shared/i18n/en.ts`, read through `useStrings()`. A new language is a copy of that file typed as `Strings`, so a missing key fails the build. Accessibility labels count as text.
-- Every new library supports Android and iOS, is installed with `npx expo install`, has no high or critical advisory, and has a licence that fits the project's. Its reason goes in the PR's **Why this way** list.
+- No hard-coded text: every word lives in `src/shared/i18n/en.ts`. A new language is a copy of that file typed as `Strings`, so a missing key fails the build. Accessibility labels count as text.
+- Every new library has no high or critical advisory and a licence that fits the project's. Its reason goes in the PR's **Why this way** list.
 
 ## Styling in four layers
 
-A screen holds layout and role names, never a look. A change goes in the lowest layer that owns it.
+A page holds layout and role names, never a look. A change goes in the lowest layer that owns it.
 
-| Layer | Where | Holds |
-|---|---|---|
-| Tokens | `global.css` `@theme` | Colours, fonts, radii, text sizes |
-| Composite classes | `global.css` `@utility` with `@apply`, prefixed `app-` | A named combination of tokens by its job (`app-hint`, `app-card`), not its look |
-| Shared parts | `src/shared/ui/` | Structure that repeats: `PrimaryButton`, `TextField`, `ScreenHeading`, `ChoiceRow` |
-| Screens | `src/<feature>/` | Layout classes plus composite and shared-part names |
+| Layer | Holds |
+|---|---|
+| Tokens | Colours, fonts, radii, text sizes, as CSS variables or theme values |
+| Composite classes | A named combination of tokens by its job (`app-hint`, `app-card`), not its look |
+| Shared parts | Structure that repeats, in `src/shared/ui/`: `PrimaryButton`, `TextField`, `PageHeading` |
+| Pages | Layout plus composite and shared-part names |
 
-Styled with class names (NativeWind), never `StyleSheet.create` or style objects. A test reads `global.css`, scans every class string in the app, and fails when a string spells out a combination a composite already names, or uses an `app-` class that does not exist. A combination used a third time becomes a composite.
+No inline style objects. A combination used a third time becomes a composite.
 
 ## The API boundary
 
-- All calls go through one client in `src/shared/api`: it adds the ID token, sets a timeout, and never retries a write.
+- All calls go through one client in `src/shared/api`: it sends the credentials, sets a timeout, and never retries a write.
 - Every response is parsed with a schema (zod) at that boundary; the inferred type is used everywhere after. A response that does not parse is an `ApiError`, not a crash.
 - The server is the source of truth. Fetch data; do not copy it into storage.
 - Never a token or personal data in a URL, a log line or an error message.
 
-## Device storage
+## Storage
 
-Everything on a phone can be read by whoever holds it unlocked, a backup, or a rooted device. Store as little as possible.
+Whatever the app stores, whoever holds the browser or the phone can read. Store as little as possible.
 
 | Data | Where |
 |---|---|
-| Sign-in tokens | The identity SDK's own store; the app never writes a token |
-| Non-personal preferences (theme, dismissed banners, the active item's opaque id) | Async storage, through the storage module |
-| A device-held key, if the product needs one | Secure store (Keystore / Keychain), through the storage module |
+| Sign-in | A secure, HTTP-only cookie the server sets (web), or the identity SDK's own store (Expo); the app never writes a token |
+| Non-personal preferences (theme, dismissed banners) | Browser or device storage, through the storage module |
 | Names, personal details, anything the server can serve | Nowhere: fetched each time, held in memory |
-| Secrets, API keys | Nowhere |
+| Secrets, API keys | Nowhere: the frontend holds no secret |
 
-- One module is the only importer of the storage libraries; lint forbids the import anywhere else.
+- One module is the only reader and writer of storage; lint forbids it anywhere else.
 - Keys are typed and versioned (`app.v1.<name>`); a read validates and falls back to the default when a value is missing, corrupt or old.
-- One `clearAll()` wipes secure and plain storage together, and is tested.
-- Android backup is off. No shared or external storage, no storage permission.
 - A new stored value needs a line in the PR (what, why, where, when cleared) and the human's approval.
 
-## Behaviour every screen keeps
+## Behaviour every page keeps
 
-- An async action ignores a second press and Back while it runs, drops its result after unmount, and catches its own rejection.
-- A screen waiting on the server shows a status, never a blank. A rate-limit response is waited out, not shown as a failure.
-- Back, close and the system back button work in every state. Nothing waits on a promise without a timeout.
-- No changing `key` to reset a subtree holding heavy content; a list that can pass about 20 rows is a `FlatList`.
-- Accessibility is part of done: 48 px targets, a label on every icon-only control, real buttons, 4.5:1 contrast, state never by colour alone.
-- A label in a fixed-width slot shrinks (`adjustsFontSizeToFit`) rather than breaking; longer languages are tested in stories.
+- An async action ignores a second click while it runs, drops its result after the page closes, and catches its own rejection.
+- A page waiting on the server shows a status, never a blank. A rate-limit response is waited out, not shown as a failure.
+- Back works in every state. Nothing waits on a promise without a timeout.
+- Accessibility is part of done: real buttons and labels, 44 px targets, keyboard reachable, 4.5:1 contrast, state never by colour alone.
 
 ## Storybook
 
-- Every component file has a `Name.stories.tsx` beside it, with one named export per state the user can reach: default, busy, disabled, error, empty, long label. A file without one is listed with its reason in a test that fails on a file with neither.
-- A screen that reads a hook is a container over a view; stories are for the view, driven by `args`, with fixed data only (no API, no sign-in, no storage).
-- The human reviews each new or changed state on a device. Storybook stays out of release builds, checked by searching the exported bundle.
+- Every component file has a story file beside it, with one named export per state the user can reach: default, busy, disabled, error, empty, long label. A file without one is listed with its reason in a test that fails on a file with neither.
+- A page that reads a hook is a container over a view; stories are for the view, driven by `args`, with fixed data only (no API, no sign-in, no storage).
+- Storybook stays out of the production bundle.
+
+## React + Vite
+
+- Routes in `src/app/routes.tsx` render a page and nothing else.
+- Data loading goes through the API client inside a hook (`useSales()`); no fetch in a component.
+- Styling: CSS modules or Tailwind; composites are classes in one stylesheet (`@utility` with Tailwind).
+- Tests: Vitest and Testing Library, testing what the user sees and does.
+
+## Vue
+
+- `<script setup lang="ts">` in every component; logic in composables (`useSales()`), state in a store only when two features share it.
+- No bare strings in templates (`vue/no-bare-strings-in-template`).
+- Tests: Vitest and Vue Test Utils.
+
+## Expo
+
+- `app/` holds routes only (expo-router); `config.ts` reads `EXPO_PUBLIC_*`.
+- Styled with class names (NativeWind), never `StyleSheet.create` or style objects; a test fails when a class string spells out a composite.
+- New libraries are installed with `npx expo install` and support Android and iOS. Android backup is off; a device-held key goes in the secure store through the storage module.
+- A list that can pass about 20 rows is a `FlatList`; no changing `key` to reset a subtree holding heavy content.
 
 ## Enforced by tools
 
-ESLint carries every rule it can: `no-explicit-any`, `no-non-null-assertion`, `no-console`, restricted imports for storage, sign-in, analytics and crypto outside their one module, feature boundaries, no literal text in JSX, no `key` on a scrolling list. A rule a review caught twice becomes a lint rule.
+ESLint carries every rule it can: `no-explicit-any`, `no-non-null-assertion`, `no-console`, storage and sign-in only in their one module, feature boundaries, no literal text in the markup. The `sarthi-typescript` pack installs the config for the variant. A rule a review caught twice becomes a lint rule.

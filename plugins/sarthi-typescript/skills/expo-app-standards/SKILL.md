@@ -1,6 +1,6 @@
 ---
 name: expo-app-standards
-description: "Rules for an Expo / React Native / TypeScript app built on the Sarthi reference architecture. Use before adding or changing any screen, component, hook, API call or device storage in the app, and when reviewing it. Covers structure, clean code, styling, the API boundary, device storage and behaviour every screen keeps."
+description: "Rules for an Expo / React Native / TypeScript phone app built on the Sarthi reference architecture (for a web app, use typescript-app-standards). Use before adding or changing any screen, component, hook, API call or device storage in the app, and when reviewing it. Covers structure, clean code, styling, the API boundary, device storage and behaviour every screen keeps."
 ---
 
 # Expo app standards

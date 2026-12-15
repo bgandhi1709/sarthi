@@ -1,8 +1,0 @@
-{
-  "name": "sarthi-react",
-  "version": "0.1.0",
-  "description": "The Sarthi React and Expo pack: app standards, Storybook standards, an ESLint config that enforces the module boundaries, and tests that hold stories and styling in place.",
-  "author": { "name": "Bhavin Gandhi" },
-  "license": "MIT",
-  "keywords": ["react-native", "expo", "storybook", "eslint", "nativewind"]
-}

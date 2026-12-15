@@ -1,8 +1,8 @@
 # The Sarthi reference architecture
 
-A complete, proven shape for a product built by a small team with an AI agent: a layered .NET API, a queued worker, a React Native app, infrastructure as code, and a test suite that guards the architecture itself. It was extracted from a production app built by one engineer with Claude Code, and every rule here earned its place by catching a real mistake.
+A complete, proven shape for a product built by a small team with an AI agent: a layered .NET API, a queued worker, a TypeScript web app (React with Vite by default), infrastructure as code, and a test suite that guards the architecture itself. It was extracted from a production app built by one engineer with Claude Code, and every rule here earned its place by catching a real mistake.
 
-It is an **offer, not a mandate**. `/sarthi:onboarding` proposes it as the default when a repo has no settled shape of its own, or part by part when it has. Code that is already consistent wins. The stack packs (`sarthi-dotnet`, `sarthi-react`) carry the skills that build and review code in this shape.
+It is an **offer, not a mandate**. `/sarthi:onboarding` proposes it as the default when a repo has no settled shape of its own, or part by part when it has. Code that is already consistent wins. The stack packs (`sarthi-dotnet`, `sarthi-typescript`) carry the skills that build and review code in this shape.
 
 | Read | For |
 |---|---|
@@ -17,7 +17,7 @@ It is an **offer, not a mandate**. `/sarthi:onboarding` proposes it as the defau
 ```mermaid
 flowchart LR
     subgraph Device
-        App["Mobile app<br/>Expo · React Native · TypeScript"]
+        App["Web app<br/>React · Vite · TypeScript"]
     end
     IdP["Identity provider<br/>(OAuth sign-in)"]
     subgraph Cloud["Cloud (one resource group per environment)"]
@@ -42,8 +42,8 @@ flowchart LR
 
 | Area | Choice | Why |
 |---|---|---|
-| App | Expo (React Native, TypeScript), Android first | One codebase for Android, iOS and web; an agent writes it well |
-| Sign-in | A hosted identity provider (OAuth) | Never store passwords |
+| App | A TypeScript web app: React with Vite by default; Vue, or Expo for a phone app, as variants | Most products start on the web; TypeScript end to end, and an agent writes it well |
+| Sign-in | A hosted identity provider (OAuth), or the framework's own identity with hashed passwords | Never store or compare passwords by hand |
 | API | ASP.NET on .NET, in containers on Azure Container Apps that scale to zero | Strong typing end to end; costs nothing idle; the same container runs locally and in the cloud |
 | Background work | A broker plus one serverless function per subscriber | Slow or must-finish work outlives the request |
 | Storage | Each kind of data where it fits: relational for tenant data, a document DB for shared content, blobs for files | No store is forced to do another's job |

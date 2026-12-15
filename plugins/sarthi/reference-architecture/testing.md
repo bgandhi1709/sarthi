@@ -43,7 +43,7 @@ The mechanical half of the coding standards, as tests. They must pass unchanged;
 
 ## App
 
-- React Native Testing Library drives screens with the API and the sign-in session faked; tests assert what the user sees (text, disabled buttons, navigation), not component internals.
+- Testing Library (React, Vue or React Native) drives pages with the API and the sign-in session faked; tests assert what the user sees (text, disabled buttons, navigation), not component internals.
 - Every device-storage rule has a test: missing, corrupt, old version, cleared.
 - Structural tests read the source: every component has stories or a listed reason; no class string spells out an existing composite.
 - Pure helpers live in their own modules so tests can mock the API client as a whole.

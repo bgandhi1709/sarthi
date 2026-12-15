@@ -1,7 +1,6 @@
 ---
 name: install-dotnet-checks
 description: "Install the Sarthi .NET checks into a repo: architecture tests that hold the layered reference architecture in place (layers, naming, one type per file, authorization, tenant filter, JSON, options without defaults) and a .NET pre-commit step. Use after onboarding adopted any part of the backend reference architecture, or when a retro turns a .NET rule into a check."
-disable-model-invocation: true
 ---
 
 # Install the .NET checks

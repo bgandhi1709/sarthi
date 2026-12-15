@@ -27,7 +27,7 @@ Add a stack pack if your repo has that stack:
 
 ```
 /plugin install sarthi-dotnet@sarthi
-/plugin install sarthi-react@sarthi
+/plugin install sarthi-typescript@sarthi
 ```
 
 Then run the one front door:
@@ -98,7 +98,7 @@ These run the rest for you. Mid-level and senior engineers can also call the too
 | Pack | Adds |
 |---|---|
 | `sarthi-dotnet` | `install-dotnet-checks`: architecture tests (layers, naming, one type per file, `[Authorize]` on every controller, tenant filter, JSON, options without defaults) and a .NET pre-commit step; plus `minimal-api`, `resilience` and `modern-csharp-coding-standards` |
-| `sarthi-react` | `expo-app-standards`, `storybook-standards`, and `install-app-checks`: an ESLint config for module boundaries, i18n and class-name styling, a test that every component has stories, a test that class strings use the named composites, and an app pre-commit step |
+| `sarthi-typescript` | `typescript-app-standards` (React with Vite by default, or Vue), `expo-app-standards` for phone apps, `storybook-standards`, and `install-app-checks`: it detects the framework and installs an ESLint config for module boundaries, storage and sign-in in one module, and no literal text or style objects, a test that every component has stories, and an app pre-commit step |
 
 Each check is installed only for the rules your repo adopted, and a failure on existing code becomes an issue, never a weaker rule.
 

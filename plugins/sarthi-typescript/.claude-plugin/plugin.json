@@ -1,0 +1,8 @@
+{
+  "name": "sarthi-typescript",
+  "version": "0.2.0",
+  "description": "The Sarthi TypeScript frontend pack: app standards for React with Vite (the default), Vue and Expo, Storybook standards, ESLint configs that enforce module boundaries, and tests that hold stories in place.",
+  "author": { "name": "Bhavin Gandhi" },
+  "license": "MIT",
+  "keywords": ["typescript", "react", "vite", "vue", "expo", "storybook", "eslint"]
+}
