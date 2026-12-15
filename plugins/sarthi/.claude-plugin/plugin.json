@@ -1,0 +1,8 @@
+{
+  "name": "sarthi",
+  "version": "0.1.0",
+  "description": "A working cycle for building software with an AI agent: onboarding from your own code, a GitHub board, grill-plan-build-verify-review, and retros that turn misses into checks.",
+  "author": { "name": "Bhavin Gandhi" },
+  "license": "MIT",
+  "keywords": ["workflow", "agentic-coding", "tdd", "code-review", "governance"]
+}

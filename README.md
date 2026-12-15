@@ -1,0 +1,62 @@
+# Sarthi
+
+*Sarthi* is the charioteer. In the Mahabharata, Krishna drives Arjuna's chariot: Arjuna holds the bow and makes every call, and the Sarthi steers, advises and keeps him steady.
+
+That is the relationship this kit sets up between you and an AI coding agent. You hold the decisions: the plan, the commit, the push, the merge. The agent does the legwork at speed, inside a working cycle with gates you control and feedback loops that turn every miss into a check. The goal is confidence: shipping fast without lowering the bar.
+
+Sarthi was extracted from a production app built by one engineer with Claude Code, and made generic so any team can move to the same way of working in an afternoon.
+
+## What you get
+
+- **A working cycle.** Ticket, grill, plan, implement (test-first), verify for real, security review, three-axis code review (standards, spec, performance), PR, doc sync, retro.
+- **A divergence guard.** When a request departs from a recorded decision, the agent stops and asks before writing code.
+- **Your own docs, from your own code.** `/sarthi:onboarding` reads your repo, and optionally a reference project whose style you admire, then grills you one question at a time and writes your `CLAUDE.md`, coding standards, glossary, code map, recipes and first ADR.
+- **A board.** `/sarthi:setup-board` creates the triage labels and a GitHub Project; `/sarthi:ideate` turns an idea into a milestone, a diagram, a spec and small stories on it.
+- **Guardrails.** Hooks stop the agent from pushing, hard-resetting or force-cleaning on its own; those stay with you.
+
+## Install
+
+In Claude Code, inside the repo you want to move over:
+
+```
+/plugin marketplace add bgandhi1709/sarthi
+/plugin install sarthi@sarthi
+```
+
+Then:
+
+```
+/sarthi:onboarding
+/sarthi:setup-board
+/sarthi:ideate
+```
+
+Starting a new repo instead? Use the [sarthi-starter](https://github.com/bgandhi1709/sarthi-starter) template: it turns the plugin on for everyone who opens the repo.
+
+Requires Claude Code, `git`, the GitHub CLI (`gh`) and Python 3 (for the hooks).
+
+## The skills
+
+| Skill | Use it to |
+|---|---|
+| `onboarding` | Move an existing repo onto the cycle |
+| `setup-board` | Create labels and a GitHub Project |
+| `ideate` | Turn an idea into a milestone, a diagram, a spec and stories |
+| `grilling`, `grill-with-docs` | Be interviewed until a plan has no open questions |
+| `domain-modeling` | Keep `GLOSSARY.md` and the ADRs sharp |
+| `to-spec`, `to-tickets`, `triage`, `wayfinder` | Specs, small tickets, triage, and maps for foggy work |
+| `code-map` | Pick the right suffix, layer and recipe before adding a type |
+| `implement`, `tdd` | Build one red-green slice at a time |
+| `code-review` | Review a branch on three separate axes |
+| `pr` | Write a PR body with evidence and merge danger |
+| `retro` | Turn a session's misses into checks and standards |
+| `diagnosing-bugs`, `codebase-design`, `writing-for-agents`, `wizard`, `research`, `handoff` | Debugging, module design, writing skills, human-only steps, research and session hand-offs |
+
+## Roadmap
+
+- **v2:** `sarthi-dotnet` and `sarthi-react` stack packs, with layered-architecture recipes and standards.
+- **v3:** `/bootstrap-azure`: infrastructure as code, a sample layered API, CI and guardrails, with costs shown before anything is created.
+
+## Credits and licence
+
+Much of the cycle is built on [Matt Pocock's skills](https://github.com/mattpocock/skills); see [CREDITS.md](CREDITS.md) for every source. Sarthi is MIT licensed.

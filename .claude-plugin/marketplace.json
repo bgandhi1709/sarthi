@@ -1,0 +1,14 @@
+{
+  "name": "sarthi",
+  "owner": { "name": "Bhavin Gandhi" },
+  "metadata": {
+    "description": "A working cycle for building software with an AI agent: the human holds every decision, the agent steers alongside."
+  },
+  "plugins": [
+    {
+      "name": "sarthi",
+      "source": "./plugins/sarthi",
+      "description": "The core cycle: onboarding, board setup, ideation, grilling, specs, tickets, TDD, three-axis code review, PRs, retros and git guardrails."
+    }
+  ]
+}

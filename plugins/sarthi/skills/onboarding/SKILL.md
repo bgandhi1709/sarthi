@@ -1,0 +1,61 @@
+---
+name: onboarding
+description: "Move an existing repo onto the Sarthi working cycle: read its code (and optionally a reference project the team admires), grill the human on what was found, then write the repo's own CLAUDE.md, workflow, coding standards, glossary, code map, recipes and first ADR."
+argument-hint: "Optional: path or URL of a reference project whose style you want to adopt"
+disable-model-invocation: true
+---
+
+# Onboarding
+
+Turns a repo the team already works in into one an agent can work in to the team's own standard, in one sitting. Everything written comes from the code and the human's answers; nothing is copied from another project.
+
+The templates live in `../../templates/` from this skill's base directory. Each `{{PLACEHOLDER}}` in them is filled from what this skill finds; a section the repo has nothing for is deleted, not left empty.
+
+Grill one question at a time, each with your recommended answer, never a numbered batch. The human decides; you propose.
+
+## Steps
+
+1. **Check the ground.** Run `git status` and `git remote -v`. If the tree is dirty, stop and ask the human to commit or stash first, so every file this skill writes shows up as its own diff. List what already exists of `CLAUDE.md`, `AGENTS.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `GLOSSARY.md`, `docs/adr/`, `.claude/`. Done when you know which files you will create and which you will merge into (never overwrite one: show the merge and ask).
+
+2. **Read the repo.** Search before you read, and read excerpts, not whole trees.
+   - Stack: languages, frameworks, package managers, from the manifests (`*.csproj`, `*.sln*`, `package.json`, `pyproject.toml`, `go.mod`, `pom.xml` and so on).
+   - Layout: top-level folders and what each owns; projects and their references, so you can draw the dependency direction.
+   - Kinds of type: the suffixes and folders that repeat (`*Controller`, `*Service`, `*Repository`, `use*` hooks, `*Screen`), with one clean reference example of each.
+   - Domain words: the nouns in entity, model, table and route names.
+   - Tests: framework, where they live, how they run, what they fake.
+   - Build, run and verify commands, from scripts, the README, the CI workflows.
+   - Habits: commit message style, branch names, PR template, from `git log --oneline -50` and `.github/`.
+   - Existing guardrails: linters, formatters, analyzers, pre-commit hooks, CI checks.
+
+   Done when you can state the stack, the layout, the dependency direction, the kinds of type and the test command in a short summary. Show that summary to the human and correct it with them before going on.
+
+3. **Read the reference project** (only if the human named one, as the argument or when asked: "Is there a codebase whose style you want this repo to grow towards?"). Clone it into a temporary folder outside this repo. Draw out its philosophy, not its code: how it layers, how it names, how it handles errors, configuration and tests, what it refuses to do. Done when you have a short list of principles, each with one example from the reference, and the human has kept or dropped each one. Never write the reference project's name or code into this repo unless the human says so.
+
+4. **Propose the Sarthi defaults.** These come from the codebase Sarthi was extracted from. Offer each with a recommendation; the human keeps, changes or drops it, and only kept ones go into `CODING_STANDARDS.md` under `## Code`:
+   - write less code: a small, safe, well-known package before hand-written boilerplate, its licence and known vulnerabilities checked first;
+   - a fixed set of values is an enum, not a bag of string constants;
+   - types short and single-purpose;
+   - no comments: rename, extract or simplify instead, and put the reason for a decision in an ADR or the decision log (recommend this only where the code already has few comments; where it documents heavily, recommend keeping that habit and say so);
+   - no checks the platform already enforces.
+
+   Done when each default is kept, changed or dropped.
+
+5. **Grill the gaps.** For each thing the code does not settle, ask one question with a recommendation: the slowest environment the product must serve well (the reference environment), how a change is verified for real (a local stack, a staging URL, a device), what may never be committed, who reviews, the main branch. Done when every placeholder in the templates has an answer or is marked for deletion.
+
+6. **Write the docs.** Copy each template into the repo, fill it, and delete sections with nothing to say:
+   - `CLAUDE.md`: navigation pointers only. Merge into an existing one; keep it short.
+   - `docs/agents/workflow.md`: the cycle with this repo's test command, verify method and main branch. Fill the routing table with the skills this repo needs (see step 7).
+   - `CODING_STANDARDS.md`: the layout table, dependency rules and model rules as found in the code, plus the reference project's principles the human kept, plus one section per language. Write only rules the code already mostly follows; list rules it breaks today as findings in step 8, not as standards.
+   - `GLOSSARY.md`: the domain words, each with a one-line meaning and the synonyms to avoid. Follow the `domain-modeling` skill's format.
+   - `docs/architecture/code-glossary.md`: one entry per kind of type, with its suffix, folder, base type, what it never does and its reference example.
+   - `docs/architecture/recipes.md`: the three to six kinds of change this repo sees most (new endpoint, new screen, new table), each as ordered steps that name the reference types.
+   - `docs/agents/domain.md`, `docs/agents/triage-labels.md`: as they are.
+   - `docs/adr/adopt-the-sarthi-working-cycle.md`, renamed to the next free ADR number and rewritten in the repo's existing ADR format when it has one; and `docs/ideation/decision-log.md`, dated today.
+
+   The generic rules in the templates (security, performance, tests) are proposals: keep each only where it applies to this repo, and rewrite it in the repo's own terms. Before a rule goes in, find the code that shows it holds and name that file or test; a rule you cannot show is a question for the human, not a standard.
+
+   Done when `grep -rn "{{" CLAUDE.md CODING_STANDARDS.md GLOSSARY.md docs/` finds only the placeholders `setup-board` fills (`OWNER`, `REPO`, `BOARD_*`).
+
+7. **Route the skills.** Match the stack to skills and record them in the routing table. Prefer the optional Sarthi packs when they fit (`sarthi-dotnet` for C#, `sarthi-react` for React and Expo) and say how to install them; for anything else, name a well-known public skill and its source, and ask before adding it. Check each package or skill you suggest for its licence and known vulnerabilities. Done when every area the repo touches has a row.
+
+8. **Report.** End with three short lists: what you wrote; where the code breaks its own new standards today, such as a type whose suffix does not match its folder (each a candidate issue, not a fix); which mechanical rules should become checks (a linter rule, a hook, a CI step) rather than standards. Then tell the human the next step: `/sarthi:setup-board` to create the board and labels, then `/sarthi:ideate` for the first piece of work.
