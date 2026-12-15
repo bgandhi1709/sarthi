@@ -1,6 +1,8 @@
 {
   "name": "sarthi",
-  "owner": { "name": "Bhavin Gandhi" },
+  "owner": {
+    "name": "Bhavin Gandhi"
+  },
   "metadata": {
     "description": "A working cycle for building software with an AI agent: the human holds every decision, the agent steers alongside."
   },
@@ -9,6 +11,16 @@
       "name": "sarthi",
       "source": "./plugins/sarthi",
       "description": "The core cycle: onboarding, board setup, ideation, grilling, specs, tickets, TDD, three-axis code review, PRs, retros and git guardrails."
+    },
+    {
+      "name": "sarthi-dotnet",
+      "source": "./plugins/sarthi-dotnet",
+      "description": "The .NET pack: architecture tests for the layered reference architecture, a .NET pre-commit step, and minimal-API, resilience and modern C# skills."
+    },
+    {
+      "name": "sarthi-react",
+      "source": "./plugins/sarthi-react",
+      "description": "The React and Expo pack: app and Storybook standards, an ESLint config for module boundaries, and tests that hold stories and styling in place."
     }
   ]
 }

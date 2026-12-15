@@ -23,6 +23,13 @@ In Claude Code, inside the repo you want to move over:
 /plugin install sarthi@sarthi
 ```
 
+Add a stack pack if your repo has that stack:
+
+```
+/plugin install sarthi-dotnet@sarthi
+/plugin install sarthi-react@sarthi
+```
+
 Then:
 
 ```
@@ -56,9 +63,17 @@ Requires Claude Code, `git`, the GitHub CLI (`gh`) and Python 3 (for the hooks).
 
 [`plugins/sarthi/reference-architecture`](plugins/sarthi/reference-architecture/README.md) documents a complete, proven shape (philosophy, backend, frontend, DevOps, testing) for a .NET API, a queued worker and an Expo app on Azure. Onboarding offers it as the default for a new repo and part by part for an existing one.
 
+## Stack packs
+
+| Pack | Adds |
+|---|---|
+| `sarthi-dotnet` | `install-dotnet-checks`: architecture tests (layers, naming, one type per file, `[Authorize]` on every controller, tenant filter, JSON, options without defaults) and a .NET pre-commit step; plus `minimal-api`, `resilience` and `modern-csharp-coding-standards` |
+| `sarthi-react` | `expo-app-standards`, `storybook-standards`, and `install-app-checks`: an ESLint config for module boundaries, i18n and class-name styling, a test that every component has stories, a test that class strings use the named composites, and an app pre-commit step |
+
+Each check is installed only for the rules your repo adopted, and a failure on existing code becomes an issue, never a weaker rule.
+
 ## Roadmap
 
-- **v2:** `sarthi-dotnet` and `sarthi-react` stack packs, with layered-architecture recipes and standards.
 - **v3:** `/bootstrap-azure`: infrastructure as code, a sample layered API, CI and guardrails, with costs shown before anything is created.
 
 ## Credits and licence

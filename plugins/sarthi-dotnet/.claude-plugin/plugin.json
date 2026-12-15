@@ -1,0 +1,8 @@
+{
+  "name": "sarthi-dotnet",
+  "version": "0.1.0",
+  "description": "The Sarthi .NET pack: architecture tests that hold the layered reference architecture in place, a .NET pre-commit step, and skills for minimal APIs, resilience and modern C#.",
+  "author": { "name": "Bhavin Gandhi" },
+  "license": "MIT",
+  "keywords": ["dotnet", "csharp", "architecture-tests", "aspnet"]
+}
