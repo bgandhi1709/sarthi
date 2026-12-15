@@ -52,6 +52,10 @@ Requires Claude Code, `git`, the GitHub CLI (`gh`) and Python 3 (for the hooks).
 | `retro` | Turn a session's misses into checks and standards |
 | `diagnosing-bugs`, `codebase-design`, `writing-for-agents`, `wizard`, `research`, `handoff` | Debugging, module design, writing skills, human-only steps, research and session hand-offs |
 
+## The reference architecture
+
+[`plugins/sarthi/reference-architecture`](plugins/sarthi/reference-architecture/README.md) documents a complete, proven shape (philosophy, backend, frontend, DevOps, testing) for a .NET API, a queued worker and an Expo app on Azure. Onboarding offers it as the default for a new repo and part by part for an existing one.
+
 ## Roadmap
 
 - **v2:** `sarthi-dotnet` and `sarthi-react` stack packs, with layered-architecture recipes and standards.
