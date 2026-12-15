@@ -11,16 +11,15 @@ Issues and specs for this repo live as Markdown files in the repo. No external s
   ```yaml
   ---
   status: todo        # todo, in-progress, done
-  triage: needs-triage
   blocked-by: []      # issue numbers in the same epic
   ---
   ```
 
 - **Create an issue**: write the file with the next free number.
 - **Read an issue**: read the file.
-- **List issues**: `grep -rl "status: todo" .scratch/*/issues/`, filtered by `triage:` as needed.
+- **List issues**: `grep -rl "status: todo" .scratch/*/issues/`.
 - **Comment on an issue**: append a dated `## <date>` section at the end of the file.
-- **Apply or remove a label**: change the `triage:` line.
+- **Needs the human**: the body opens with a **For you:** list. There are no labels.
 - **Close**: set `status: done` and append the closing note.
 
 ## When a skill says "publish to the issue tracker"

@@ -39,16 +39,16 @@ Grill one question at a time, each with your recommended answer, never a numbere
 
    For a named project: clone it into a temporary folder outside this repo and draw out its philosophy, not its code: how it layers, how it names, how it handles errors, configuration and tests, what it refuses to do. Done when you have a short list of principles, each with one example from the reference, and the human has kept or dropped each one. Never write the reference project's name or code into this repo unless the human says so.
 
-5. **Propose the Sarthi defaults.** These come from the codebase Sarthi was extracted from. Offer each with a recommendation; the human keeps, changes or drops it, and only kept ones go into `CODING_STANDARDS.md` under `## Code`:
+5. **Apply the Sarthi defaults.** These come from the codebase Sarthi was extracted from. Put them into `CODING_STANDARDS.md` under `## Code` without asking. Ask only about a default the existing code clearly contradicts, in one plain sentence ("Your code explains itself with many comments; keep doing that?"). In a new project, never ask:
    - write less code: a small, safe, well-known package before hand-written boilerplate, its licence and known vulnerabilities checked first;
    - a fixed set of values is an enum, not a bag of string constants;
    - types short and single-purpose;
    - no comments: rename, extract or simplify instead, and put the reason for a decision in an ADR or the decision log (recommend this only where the code already has few comments; where it documents heavily, recommend keeping that habit and say so);
    - no checks the platform already enforces.
 
-   Done when each default is kept, changed or dropped.
+   Tell the human in one plain sentence that the code rules are written and where. Done when they are in `CODING_STANDARDS.md`.
 
-6. **Grill the gaps.** For each thing the code does not settle, ask one question with a recommendation: the slowest environment the product must serve well (the reference environment), how a change is verified for real (a local stack, a staging URL, a device), what may never be committed, who reviews, the main branch. Done when every placeholder in the templates has an answer or is marked for deletion.
+6. **Fill the gaps.** Fill what the code and the requirement already settle yourself: the slowest environment the product must serve well (the reference environment), how a change is verified for real (a local stack, a staging URL, a device), what may never be committed, who reviews, the main branch. The developer's experience level fills `{{WORKING_WITH}}` in `CLAUDE.md` (from `start` if it asked; otherwise ask it first, as `start` step 1 does). Ask only what you cannot work out, one question at a time, in simple English; in a new project there is usually nothing to ask. Done when every placeholder in the templates has an answer or is marked for deletion.
 
 7. **Approve the target architecture.** Show the actual architecture beside the target: the actual one with the reference principles and defaults the human kept applied to it. For each deviation, propose one handling: fix it soon, live with it and record why, or make it the new rule. The target never asks for a rewrite; it says where new code goes and how old code converges. The human approves or asks to refine; refine and show it again. Done when the human approves.
 
@@ -60,7 +60,7 @@ Grill one question at a time, each with your recommended answer, never a numbere
    - `GLOSSARY.md`: the domain words, each with a one-line meaning and the synonyms to avoid. Follow the `domain-modeling` skill's format.
    - `docs/architecture/code-glossary.md`: one entry per kind of type, with its suffix, folder, base type, what it never does and its reference example.
    - `docs/architecture/recipes.md`: the three to six kinds of change this repo sees most (new endpoint, new screen, new table), each as ordered steps that name the reference types.
-   - `docs/agents/domain.md`, `docs/agents/triage-labels.md`: as they are.
+   - `docs/agents/domain.md`: as it is.
    - `scripts/pre-commit.sh`: the runner that calls every `scripts/pre-commit.d/*.sh` with the staged file list. Wire it to the repo's hook manager (Husky, `pre-commit`, or `core.hooksPath`) and show the human how. Add `pre-commit.d/no-new-comments.sh` only if the human kept the no-comments default. The stack packs add their own steps (`install-dotnet-checks`, `install-app-checks`).
    - `docs/adr/adopt-the-sarthi-working-cycle.md`, renamed to the next free ADR number and rewritten in the repo's existing ADR format when it has one; and `docs/ideation/decision-log.md`, dated today.
 

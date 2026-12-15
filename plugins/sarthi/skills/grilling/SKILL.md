@@ -13,6 +13,8 @@ Interview the user until you reach a shared understanding. Map it as a **design 
 ➡️ <your recommendation and why>
 ```
 
+Ask only what only the user knows; decide what they lack the background for, and say the decision in one plain sentence instead of asking. Give choices only when the trade-off is genuinely theirs; otherwise give one recommendation. Leave out options that don't fit and anything the user doesn't need to answer this question.
+
 Each answer reshapes the tree: recompute the frontier and ask the next question. Keep to the question budget the calling skill sets; without one, stop at 15. When the budget runs out with branches still open, list them as open questions rather than assume an answer.
 
 Finding _facts_ is your job, never the user's: read the code, the docs or the tool output yourself before asking. Work inline; start a sub-agent only if the user asks for one. The _decisions_ are the user's: put each to them and wait.

@@ -44,9 +44,10 @@ flowchart LR
 |---|---|---|
 | App | Expo (React Native, TypeScript), Android first | One codebase for Android, iOS and web; an agent writes it well |
 | Sign-in | A hosted identity provider (OAuth) | Never store passwords |
-| API | ASP.NET on .NET, in containers that scale to zero | Strong typing end to end; costs nothing idle |
+| API | ASP.NET on .NET, in containers on Azure Container Apps that scale to zero | Strong typing end to end; costs nothing idle; the same container runs locally and in the cloud |
 | Background work | A broker plus one serverless function per subscriber | Slow or must-finish work outlives the request |
 | Storage | Each kind of data where it fits: relational for tenant data, a document DB for shared content, blobs for files | No store is forced to do another's job |
+| Database default | SQL Server: in Docker locally, Azure SQL Database on its free offer in Azure | It fits relational data, EF Core and .NET best, and a pilot stays within the free offer |
 | Infrastructure | Bicep, deployed by GitHub Actions | One file per environment holds every value |
 | Telemetry | OpenTelemetry into one Application Insights | One trace from the tap to the worker |
 

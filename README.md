@@ -36,21 +36,20 @@ Then run the one front door:
 /sarthi:start
 ```
 
-It asks whether you are bringing an existing repo or starting a new one. A new project starts from its requirement and its plan, never from code: what the first release must do and by when, the repo and the tracker, the decisions as ADRs, the milestones, and the MVP as issues. Only then does the first story, the walking skeleton, decide the architecture and write code.
+It asks whether you are bringing an existing repo or starting a new one. A new project starts from its requirement and its plan, never from code: what the first release must do and by when, the repo and the board, the architecture, the decisions as ADRs, and then one milestone, the MVP, with stories that each deliver working code. No waterfall: later milestones wait until the MVP ships.
 
 ```mermaid
 flowchart TD
     S["/sarthi:start<br/>explain Sarthi, ask the goal"] --> Q{Existing repo<br/>or new?}
 
     Q -->|New| R["Grill the requirement<br/>at most 10 questions, deadline included"]
-    R --> P["Repo and project management<br/>git, GitHub repo,<br/>GitHub Projects, Issues or local files"]
-    P --> DE["Record the decisions<br/>ADRs and the decision log"]
-    DE --> MS["Milestones<br/>MVP first, with its due date"]
-    MS --> I["Plan the MVP as issues<br/>spec with the domain model, stories;<br/>story 1 is the walking skeleton"]
-    I --> A{"Story 1's grill: architecture<br/>Sarthi template, my reference project,<br/>or questions"}
+    R --> P["Repo and project management<br/>git, GitHub repo, board"]
+    P --> A{"Settle the architecture<br/>Sarthi template, my reference project,<br/>or questions"}
     A --> AP{Human approves?}
     AP -->|Refine| A
-    AP -->|Approve| B["Build story 1 through the cycle<br/>docs, checks, skeleton, validate,<br/>targeted repair, human-approved commit"]
+    AP -->|Approve| DE["Record the decisions<br/>ADRs and the decision log"]
+    DE --> MS["MVP milestone and its stories<br/>each story delivers working code;<br/>story 1 is the walking skeleton"]
+    MS --> B["Build story 1 through the cycle<br/>docs, checks, skeleton, validate,<br/>targeted repair, human-approved commit"]
     B --> AZ{"Deploy to Azure now?<br/>optional"}
     AZ --> NX["Next story, one at a time"]
 
@@ -75,7 +74,7 @@ Requires Claude Code, `git`, the GitHub CLI (`gh`) and Python 3 (for the hooks).
 | `ideate` | Turn an idea into a milestone, a diagram, a spec and stories |
 | `grilling`, `grill-with-docs` | Be interviewed until a plan has no open questions |
 | `domain-modeling` | Keep `GLOSSARY.md` and the ADRs sharp |
-| `to-spec`, `to-tickets`, `triage`, `wayfinder` | Specs, small tickets, triage, and maps for foggy work |
+| `to-spec`, `to-tickets`, `wayfinder` | Specs, small tickets, and maps for foggy work |
 | `code-map` | Pick the right suffix, layer and recipe before adding a type |
 | `implement`, `tdd` | Build one red-green slice at a time |
 | `code-review` | Review a branch on three separate axes |
@@ -99,6 +98,10 @@ Each check is installed only for the rules your repo adopted, and a failure on e
 ## Roadmap
 
 - **v3, in progress:** the `sarthi-dotnet` skills `new-from-template` (the tested sample: layered API, tests, CI, local stack) and `bootstrap-azure` (infrastructure as code, costs shown, each resource confirmed). Until they land, `/sarthi:start` offers the reference-project and questions paths for a new repo.
+
+## Changing Sarthi
+
+Load your working copy for one session with `claude --plugin-dir ./plugins/sarthi` (add `--plugin-dir` for each pack you use). A running session keeps the skills it loaded at start, and `/clear` does not reload them: quit and relaunch after every change. Run `python3 plugins/sarthi/hooks/test_hooks.py` and `claude plugin validate . --strict` before you commit.
 
 ## Credits and licence
 
