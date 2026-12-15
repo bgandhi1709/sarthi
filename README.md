@@ -97,14 +97,14 @@ These run the rest for you. Mid-level and senior engineers can also call the too
 
 | Pack | Adds |
 |---|---|
-| `sarthi-dotnet` | `install-dotnet-checks`: architecture tests (layers, naming, one type per file, `[Authorize]` on every controller, tenant filter, JSON, options without defaults) and a .NET pre-commit step; plus `minimal-api`, `resilience` and `modern-csharp-coding-standards` |
+| `sarthi-dotnet` | `install-dotnet-checks`: architecture tests (layers, naming, one type per file, `[Authorize]` on every controller, tenant filter, JSON, options without defaults) and a .NET pre-commit step; `bootstrap-azure`: Bicep, a bootstrap wizard you run (with `--dry-run`), a migrator and a deploy workflow, on Container Apps and Azure SQL's free offer with managed identities, roles and no stored keys; plus `minimal-api`, `resilience` and `modern-csharp-coding-standards` |
 | `sarthi-typescript` | `typescript-app-standards` (React with Vite by default, or Vue), `expo-app-standards` for phone apps, `storybook-standards`, and `install-app-checks`: it detects the framework and installs an ESLint config for module boundaries, storage and sign-in in one module, and no literal text or style objects, a test that every component has stories, and an app pre-commit step |
 
 Each check is installed only for the rules your repo adopted, and a failure on existing code becomes an issue, never a weaker rule.
 
 ## Roadmap
 
-- **v3, in progress:** the `sarthi-dotnet` skills `new-from-template` (the tested sample: layered API, tests, CI, local stack) and `bootstrap-azure` (infrastructure as code, costs shown, each resource confirmed). Until they land, `/sarthi:start` offers the reference-project and questions paths for a new repo.
+- **v3, in progress:** the `sarthi-dotnet` skill `new-from-template` (the tested sample: layered API, tests, CI, local stack). `bootstrap-azure` has landed. Until the template lands, `/sarthi:start` offers the reference-project and questions paths for a new repo.
 
 ## Changing Sarthi
 

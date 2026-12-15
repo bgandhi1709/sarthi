@@ -14,7 +14,7 @@ Sarthi stands on other people's work. Every adapted file keeps its original lice
 
 ## Written for Sarthi
 
-`onboarding`, `setup-planning`, `code-map`, `ideate`, the `deny-pkill-f` hook, the reference architecture, `install-dotnet-checks`, `install-app-checks`, `typescript-app-standards`, `expo-app-standards`, `storybook-standards`, `start`, `feature`, `help`, `set-level`, and every template under `plugins/*/templates/`.
+`onboarding`, `setup-planning`, `code-map`, `ideate`, the `deny-pkill-f` hook, the reference architecture, `install-dotnet-checks`, `bootstrap-azure`, `install-app-checks`, `typescript-app-standards`, `expo-app-standards`, `storybook-standards`, `start`, `feature`, `help`, `set-level`, and every template under `plugins/*/templates/`.
 
 ## Recommended, not included
 
