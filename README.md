@@ -36,22 +36,21 @@ Then run the one front door:
 /sarthi:start
 ```
 
-It asks whether you are bringing an existing repo or starting a new one. A new project starts from its requirement and its plan, never from code: what the first release must do, the domain, the milestones, the repo and the tracker, and only then the architecture and the first story.
+It asks whether you are bringing an existing repo or starting a new one. A new project starts from its requirement and its plan, never from code: what the first release must do and by when, the repo and the tracker, the decisions as ADRs, the milestones, and the MVP as issues. Only then does the first story, the walking skeleton, decide the architecture and write code.
 
 ```mermaid
 flowchart TD
     S["/sarthi:start<br/>explain Sarthi, ask the goal"] --> Q{Existing repo<br/>or new?}
 
-    Q -->|New| R["Grill the requirement<br/>at most 10 questions: the smallest first release"]
-    R --> M["Domain model<br/>glossary and one diagram"]
-    M --> MS["Milestones<br/>MVP first"]
-    MS --> P["Repo and planning<br/>git, optional GitHub,<br/>GitHub Projects, Issues or local files"]
-    P --> A{"Architecture<br/>Sarthi template, my reference project,<br/>or questions"}
+    Q -->|New| R["Grill the requirement<br/>at most 10 questions, deadline included"]
+    R --> P["Repo and project management<br/>git, GitHub repo,<br/>GitHub Projects, Issues or local files"]
+    P --> DE["Record the decisions<br/>ADRs and the decision log"]
+    DE --> MS["Milestones<br/>MVP first, with its due date"]
+    MS --> I["Plan the MVP as issues<br/>spec with the domain model, stories;<br/>story 1 is the walking skeleton"]
+    I --> A{"Story 1's grill: architecture<br/>Sarthi template, my reference project,<br/>or questions"}
     A --> AP{Human approves?}
     AP -->|Refine| A
-    AP -->|Approve| D["Docs, ADRs, stack-pack checks"]
-    D --> I["Plan the MVP milestone<br/>spec and stories;<br/>story 1 is the walking skeleton"]
-    I --> B["Build story 1 through the cycle<br/>plan, test-first, validate,<br/>targeted repair, human-approved commit"]
+    AP -->|Approve| B["Build story 1 through the cycle<br/>docs, checks, skeleton, validate,<br/>targeted repair, human-approved commit"]
     B --> AZ{"Deploy to Azure now?<br/>optional"}
     AZ --> NX["Next story, one at a time"]
 
